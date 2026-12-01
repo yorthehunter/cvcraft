@@ -4,6 +4,95 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### 2026-12-01 — Open source: licence, contributor setup, sample by default
+- Added an MIT licence (`LICENSE`; the bundled Archivo fonts stay under the SIL Open Font License) and `CONTRIBUTING.md`.
+- Rewrote the README for people other than Brian: quick start, using your own resume folder, commands, outputs, docs.
+- A fresh clone now runs: with no `../cvcraft-data` and no `$CVCRAFT_DATA`, `pnpm dev`, validate, export and check use the fictional sample in `sample-data/` and print a notice. An explicit data folder that doesn't exist is still an error.
+- `pnpm run publish-site` now refuses to publish the sample.
+- GitHub Actions (`.github/workflows/ci.yml`) validates and exports the sample on pushes to `main` and on pull requests. The export finds Chrome in the usual Linux locations too.
+- Tested: with Brian's data present, validate still reads `../cvcraft-data`; in a copy of the repo without it, validate, the dev server (root, a version page and the editor all 200) and the full export used the sample, and every output check passed; publish-site refused the sample both by fallback and with `CVCRAFT_DATA=sample-data`; a missing explicit folder failed. The CI workflow hasn't run yet (nothing pushed).
+- Decision log: added D-074 (open source) and D-075 (proposed: a browser app on the root page, after the 2026-12-08 application).
+
+### 2026-12-01 — Editor: no leftover focus after dragging a card
+- Brian saw a card look active after a drag, as if he were hovering over the section that had changed places. Pressing the drag handle focused it, and cards were tracked by position, so after the drop that focused handle stayed in its slot, which now held the displaced section.
+- Cards now follow their section (ids from the section type and library ref instead of position), a mouse drag clears focus when it ends, and a card's focus style shows only for keyboard focus. Keyboard drags keep focus on the moved card, so you can keep moving it.
+- Tested on a scratch copy of the real data: after a mouse drag nothing is focused and only the card under the pointer shows hover; after a keyboard drag focus stays on the moved card at its new place.
+
+### 2026-12-01 — Editor: dragging a card no longer counts as a click
+- Brian found that dragging a section card also scrolled the preview to it. A mouse drag ends in a mouse-up, which the browser turns into a click on the card under the pointer. The editor now ignores clicks during a drag and for 300 ms after it, and hovering other cards while dragging doesn't outline them. The section being dragged stays outlined, including at its new place after the drop, without scrolling.
+- Tested on a scratch copy of the real data: mouse drags to the bottom of the list left the preview at the top; a deliberate click afterwards still scrolled to the section; keyboard drag still works and announces the drop.
+
+### 2026-11-30 — Editor: calmer section cards, drag to reorder
+- Brian found the preview jumping around while he moved the mouse over Sections & labels. Hovering or focusing a section card now only outlines that section in the preview; the preview scrolls only when you click a card or its ◎ "Show in the preview" button.
+- The ↑/↓ buttons are replaced by a drag handle on each card (dnd-kit). Mouse: drag the handle. Keyboard: focus the handle, Space to pick up, arrows to move, Space to drop (Escape cancels), with screen-reader announcements. In two-column versions each column reorders on its own; the other column's sections keep their places in the saved order.
+- Cards sit 8px apart.
+- Tested: on a scratch copy of the sample, mouse and keyboard drags saved the expected order and the preview matched; on the real three-page resume, hovering never moved the preview, while a card click and the Show button scrolled to their sections. All export checks pass.
+
+### 2026-11-30 — Fix: Ashby dropped the first letter of the email
+- Brian reported Ashby reading "oru.design@gmail.com". ATS outputs now list each contact detail on its own labeled line ("Email: boru.design@gmail.com") as plain text, with no `mailto:`/`tel:` link annotations; designed outputs unchanged (D-073).
+- Verified with pdf.js, the .docx text and OpenResume (email, exact phone, location, LinkedIn correct; all 10 roles now read separately). All export checks pass. Ashby itself not yet re-tested.
+
+### 2026-11-30 — Fix: download buttons in the dev server
+- Brian couldn't save a PDF from the dev server. The export writes the PDFs into `dist/`, so in `pnpm dev` the PDF and ATS PDF links returned 404; the Word link did too, because the dev router expects a trailing slash (`trailingSlash: "always"`).
+- The dev plugin now prints a PDF on request from the page it belongs to (designed page for the PDF, `ats/` page for the ATS PDF; public audience, so no phone number) and routes Word requests to the generated file. It runs before Astro's own middleware, and accepts paths whether or not Astro has already removed the `/cvcraft` base. Dev only; the published build is unchanged.
+- Verified for both versions: designed PDF (3 pages, display labels), ATS PDF (standard headings), Word file; no phone number in either PDF; unknown versions still 404.
+
+### 2026-11-27 — Two layouts; sections grouped by column
+- Layouts are now just "One column" and "Two columns" (were "Portfolio" and "Columns"; data ids unchanged); the Style panel calls the choice Layout. No further layouts planned (D-072).
+- Sections & labels in two-column mode shows the main column's sections above the side column's, each reorderable within its column; a note shows the one-column order the ATS and print-simplified versions use. One-column versions keep a single list.
+- Tested on a scratch copy of the sample: grouping, reordering within the side column (preview matches), one-column list, Layout choice.
+- Decision log: added D-072.
+
+### 2026-11-27 — Fix: headline scrolled sideways on phones
+- Brian found the default headline didn't wrap on phones. Cause: the 2026-11-24 "AI-first" fix kept each phrase on one line, and the " • " separators used `white-space: pre`, which also forbids breaking at their spaces, so the headline had nowhere to wrap (765px wide at a 320px screen). Separators now use `pre-wrap` (spaces kept for parsers, breaks allowed) and each phrase is an inline block that wraps as a unit.
+- Verified: no sideways overflow at 320, 360, 375 and 414px on both versions; "AI-first" stays whole.
+- The re-export then flagged the Design Leadership designed PDF: the slightly different line breaks moved a page break into Built's company description, and the PDF wrote the side column between its two lines. Fixed twice: short paragraphs (company descriptions, role summaries) no longer split across pages in print, and the checker now checks each column with the other column's text taken out (tested: a page-break split passes; reordered main or side text and missing text fail). All files pass.
+- Added `.nvmrc` (22) and `engines: node >=20`: this shell had started resolving Node 14, which can't run the export.
+
+### 2026-11-26 — Editor: highlight clears outside Sections
+- Leaving Sections & labels (for Style or any library form) now removes the section outline in the preview and scrolls it back to the top. Reported by Brian. Saves and reloads while on another view keep the preview's scroll position.
+
+### 2026-11-25 — Phase 1: designed vs ATS split
+- Section model v2: a registry of section types with fixed ATS headings, must-have flags, label suggestions and two-column regions; new stores for certifications, awards, projects and custom sections; `work` renamed `experience` (migration run on real and sample data).
+- Output profiles: designed, print simplified and ATS, with privacy (public/send) separate. Each version now has a designed page, an ATS page and a print-simplified page; downloads are PDF (designed), ATS PDF and Word.
+- Themes: Portfolio (the pilot look) and a new two-column Columns theme; curated style options (fonts, size, spacing, accent with contrast check).
+- Brian's two versions switched to Columns with "Areas of Expertise" and "Mission" as designed labels; the ATS version prints "Skills" and "Summary". Not yet published.
+- Editor: Sections & labels and Style per version; preview views (Designed, Print simplified, ATS, Phone); section highlighting in the preview.
+- Checks compare each file with its own page, per column for two-column layouts, and fail on an empty comparison (a bug where every file passed with 0/0 blocks was found and fixed). All files pass; OpenResume results unchanged.
+- The published build still ships no JavaScript.
+- Decision log: added D-071; D-068 to D-070 implemented, awaiting review.
+
+### 2026-11-25 — Product direction: designed + ATS from one source
+- Brian described the fuller tool (landing, import, editor with preview modes, versions, ATS export, themes, sections with display labels, responsive by default, variant actions). Written up as `docs/product-spec.md`: journey, section model, output profiles, style system, versions, architecture changes, four-phase roadmap, risks.
+- Brian's calls: built for himself now but designed to host later; AI import with review; designed vs ATS split first; in-app save points.
+- Decision log: added D-063 to D-070. D-005 replaced (designed themes may use columns; ATS stays single column), D-007 replaced for import, D-004 scoped to phase 4, D-001 refined. M2c–M2f folded into phase 2.
+
+### 2026-11-24 — M2b: the editor and library forms
+- New editor at `/cvcraft/editor/` (dev only): library navigation with problem badges, a form per part of the library, and a scaled live preview of the real page that refreshes after each save.
+- Edit and add profile, links, summaries, employers, roles, bullets, education, skills, tools and courses. Generated, permanent ids. Each bullet shows which variants use it.
+- Autosave when valid; problems shown next to fields in plain language, in the navigation and in a Checks list.
+- Safe deletes: anything a variant names is removed from those variants too, after a confirmation that lists them, as one undoable step.
+- Undo/redo for the session.
+- The editor, the send preview and React load only in `astro dev`; the published build ships no JavaScript.
+- Tested on a scratch copy of the sample data: edit and autosave with preview refresh; invalid date refused with the file untouched; new bullet with generated id; delete of a variant-named bullet with confirmation; undo, redo and undo again returning both files byte-identical; new employer blocked until its role has a title. Real data untouched by testing.
+- Fixed in testing: delete split across two undo steps; unlabeled add inputs and run-together accessible names; editor code and React runtime leaking into `dist/`.
+- Decision log: added D-062.
+
+### 2026-11-24 — M2a: shared core and the editor's dev API
+- Moved validation, storage, PDF printing/reading, the export and the output checks into `core/` as functions; `scripts/` are now thin wrappers. Validation issues carry JSON Pointer paths for the editor.
+- Storage: atomic writes in one stable JSON format (a bullet is always one line). Real and sample data reformatted once; content unchanged.
+- Dev API (`core/dev-api.mjs`, dev server only): data, validate, save (validate-then-write), page map, check. Localhost + header + JSON required; private details never returned. API saves don't reload open pages; outside edits still do.
+- Dev-only send preview at `/cvcraft/preview-send/<variant>/`; produces nothing in the static build.
+- Fixed (privacy): builds started from inside the dev server inherited `NODE_ENV=development` and put dev-only pages (with the phone number) and files-only variants into `dist/`. Builds now force production, and the checks fail on either in the public build. Found while testing the check endpoint; nothing was published.
+- Verified: real built pages byte-identical to before; script output identical; API tested end to end on a scratch copy of the sample data.
+- Decision log: added D-059 to D-061.
+
+### 2026-11-24 — M2 decisions
+- Brian accepted the M2 scope's recommendations: React, autosave when valid, Claude-proposed editor design, manual git. The public demo is deferred until after M2e. Decision log: D-058.
+
+### 2026-11-24 — M2 editor scoped
+- Added `docs/m2-editor-scope.md`: goal and success criteria (no hand-editing; a tailored one-off in under 15 minutes; preview is the real output with exact page breaks; publishing still gated by every check), features, architecture (React island on a dev-only route, Vite middleware API, validate-then-autosave, exact page map by printing), editor design, out of scope, build steps M2a–M2f, risks and five open questions. Linked from the brief and README.
+
 ### 2026-11-24 — M4: live on GitHub Pages
 - Renamed the working folder `resume-designer` → `cvcraft`; updated the data repo's schema links and the preview config.
 - Scanned all 39 files for the public repo before the first commit: no phone number, Google Doc ID, work email or job-search notes.

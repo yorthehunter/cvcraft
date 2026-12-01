@@ -72,6 +72,10 @@ Round 3 pending: the ATS-layout send files.
 
 OpenResume after these changes: name, contact, sections, titles and skills still correct. Two merges come from its page-joining quirk: Built and Modern Health (Modern Health now starts page 2), and Education (now starts page 3).
 
+## Ashby
+
+Brian, 2026-11-30: Ashby consistently read the email as "oru.design@gmail.com". Both the ATS PDF and the .docx store the full address. Changed the ATS contact block to one labeled, plain-text line per detail (D-073). Re-test pending.
+
 ## Still to do
 
 - Workday round 3 with the ATS-layout send files (PDF and .docx).

@@ -8,7 +8,7 @@
   "sections": [
     { "type": "skills", "heading": "Skills", "items": [{ "ref": "skill.product" }, { "ref": "skill.systems" }] },
     {
-      "type": "work",
+      "type": "experience",
       "heading": "Experience",
       "items": [
         {
@@ -17,11 +17,7 @@
             {
               "ref": "pos.acme.senior",
               "highlights": [
-                {
-                  "ref": "hl.acme.tracking",
-                  "text": "Redesigned real-time shipment tracking for web and mobile, reducing delivery-status support tickets by 20%.",
-                  "overrideOf": "Redesigned shipment tracking, reducing support tickets about delivery status by 20%."
-                },
+                { "ref": "hl.acme.tracking", "text": "Redesigned real-time shipment tracking for web and mobile, reducing delivery-status support tickets by 20%.", "overrideOf": "Redesigned shipment tracking, reducing support tickets about delivery status by 20%." },
                 { "ref": "hl.acme.system" }
               ]
             }

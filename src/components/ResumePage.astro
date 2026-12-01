@@ -1,0 +1,20 @@
+---
+// Renders one variant in one output profile (D-069). Every resume route uses it.
+import ResumeLayout from "../layouts/ResumeLayout.astro";
+import Resume from "../../templates/single-column/Resume.astro";
+import { loadLibrary, resolveVariant, type Variant, type Profile_, type Audience } from "../lib/resume";
+
+interface Props {
+  variant: Variant;
+  profile: Profile_;
+  audience?: Audience;
+}
+const { variant, profile, audience } = Astro.props;
+const resume = resolveVariant(loadLibrary(), variant, { profile, ...(audience && { audience }) });
+// Downloads always live next to the designed page: /<base>/<variant>/
+const baseUrl = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${variant.id}/`;
+---
+
+<ResumeLayout resume={resume} template="single-column">
+  <Resume resume={resume} baseUrl={baseUrl} />
+</ResumeLayout>

@@ -8,3 +8,4 @@ data/
 dist-send/
 send/
 .send-build/
+.test-data/

@@ -7,7 +7,7 @@
   "sections": [
     { "type": "summary", "heading": "Summary", "ref": "summary.about" },
     { "type": "skills", "heading": "Skills", "items": [{ "ref": "skill.systems" }, { "ref": "skill.product" }] },
-    { "type": "work", "heading": "Experience" },
+    { "type": "experience", "heading": "Experience" },
     { "type": "tools", "heading": "Tools" },
     { "type": "education", "heading": "Education" }
   ],

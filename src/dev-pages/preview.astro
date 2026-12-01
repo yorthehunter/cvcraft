@@ -1,0 +1,18 @@
+---
+// Dev only: any variant in any profile for either audience, for the editor's
+// preview and page map: /cvcraft/preview/<audience>/<profile>/<variant>/.
+// "send" adds private fields, so astro.config.mjs adds this route only in dev.
+import ResumePage from "../components/ResumePage.astro";
+import { publishedVariants, type Variant, type Profile_, type Audience } from "../lib/resume";
+
+export function getStaticPaths() {
+  const out = [];
+  for (const variant of publishedVariants(true))
+    for (const audience of ["public", "send"])
+      for (const profile of ["designed", "print-simple", "ats"]) out.push({ params: { audience, profile, variant: variant.id }, props: { variant, audience, profile } });
+  return out;
+}
+const { variant, audience, profile } = Astro.props as { variant: Variant; audience: Audience; profile: Profile_ };
+---
+
+<ResumePage variant={variant} profile={profile} audience={audience} />

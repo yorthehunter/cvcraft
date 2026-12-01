@@ -121,7 +121,43 @@ function sectionParagraphs(section: RenderedSection, ats: boolean): Paragraph[] 
         ),
       );
       break;
-    case "work":
+    case "certifications":
+    case "awards":
+      section.items.forEach((c: any, i: number) => {
+        const name = section.type === "awards" ? c.title : c.name;
+        const issuer = c.issuer;
+        const detail = section.type === "awards" ? c.summary : [c.credentialId && `Credential ${c.credentialId}`, c.url].filter(Boolean).join(" | ");
+        out.push(
+          new Paragraph({
+            spacing: { before: i ? gap : 0 },
+            tabStops: rightTab,
+            children: [run(name, { bold: true }), ...(issuer ? [sep(" — "), run(issuer)] : []), ...(c.date ? [tabbedMeta(formatDate(c.date))] : [])],
+          }),
+        );
+        if (detail) out.push(new Paragraph({ children: [run(detail, { color: C.muted })] }));
+      });
+      break;
+    case "projects":
+    case "custom":
+      section.items.forEach((p: any, i: number) => {
+        const title = section.type === "projects" ? p.name : p.title;
+        const sub = section.type === "projects" ? [p.role, p.url].filter(Boolean).join(" | ") : p.subtitle;
+        out.push(
+          new Paragraph({
+            heading: HeadingLevel.HEADING_2,
+            spacing: { before: i ? spaceTwips("job") : 0 },
+            tabStops: rightTab,
+            children: [run(title, { size: halfPoints("company"), bold: true }), ...(p.startDate ? [tabbedMeta(formatRange(p.startDate, p.endDate))] : [])],
+          }),
+        );
+        if (sub) out.push(new Paragraph({ spacing: { before: 30 }, children: [run(sub)] }));
+        if (p.summary) out.push(new Paragraph({ spacing: { before: 60 }, children: [run(p.summary)] }));
+        (p.highlights ?? []).forEach((h: any, hi: number) =>
+          out.push(new Paragraph({ numbering: { reference: "cv-bullets", level: 0 }, spacing: { before: hi ? spaceTwips("bullet") : 90 }, children: [run(h.text)] })),
+        );
+      });
+      break;
+    case "experience":
       // ATS layout (sent files, D-054): each role title first with its dates,
       // the company on the next line, then the bullets.
       if (ats) {
@@ -205,6 +241,10 @@ export async function renderDocx(resume: Resume): Promise<Uint8Array> {
     const opts = { color: C.muted, size: halfPoints("meta") };
     return [...(i ? [run(" | ", { ...opts, color: C.accent })] : []), c.href ? link(c.text, c.href, opts) : run(c.text, opts)];
   });
+  // ATS: one labeled detail per paragraph, plain text (no hyperlinks), as on the ATS page.
+  const contactLines = resume.contact.map(
+    (c, i) => new Paragraph({ spacing: { before: i ? 0 : 40 }, children: [run(c.label ? `${c.label}: ${c.text}` : c.text, { color: C.muted, size: halfPoints("meta") })] }),
+  );
 
   const doc = new Document({
     creator: resume.name,
@@ -276,7 +316,7 @@ export async function renderDocx(resume: Resume): Promise<Uint8Array> {
           new Paragraph({ heading: HeadingLevel.TITLE, children: [run(resume.name, { font: FONT.display, size: halfPoints("name") })] }),
           // ATS layout: contact right under the name, then the headline (D-054).
           ...(ats
-            ? [new Paragraph({ spacing: { before: 40 }, children: contact }), new Paragraph({ spacing: { before: 100 }, children: headline })]
+            ? [...contactLines, new Paragraph({ spacing: { before: 100 }, children: headline })]
             : [new Paragraph({ spacing: { before: 40 }, children: headline }), new Paragraph({ spacing: { before: 100 }, children: contact })]),
           ...resume.sections.flatMap((section) => sectionParagraphs(section, ats)),
         ],

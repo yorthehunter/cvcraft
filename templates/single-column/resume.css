@@ -55,7 +55,7 @@ a:hover {
 .cv-name {
   margin: 0;
   font-family: var(--font-family-display);
-  font-weight: 400;
+  font-weight: var(--cv-name-weight, 400);
   font-size: calc(var(--font-scale-name) * var(--cv-base));
   line-height: var(--font-leading-tight);
   letter-spacing: calc(var(--font-tracking-name) * 1em);
@@ -76,15 +76,27 @@ a:hover {
 .cv-contact a {
   text-decoration: none;
 }
+.cv-contact--ats {
+  padding: 0;
+  list-style: none;
+  line-height: 1.45;
+}
+.cv-contact--ats .cv-contact-item {
+  display: block;
+}
+
 /* Each detail wraps as a unit, so a phone number or "City, ST" never splits
    across lines (parsers match them as one piece of text). */
 .cv-contact-item {
   white-space: nowrap;
 }
 
+/* pre-wrap, not pre: keeps the spaces around separators in the text parsers
+   read, while still letting a line break at them (with pre, a headline of
+   unbreakable phrases had nowhere to wrap and scrolled sideways on phones). */
 .cv-sep {
   color: var(--color-text-accent);
-  white-space: pre;
+  white-space: pre-wrap;
 }
 
 /* ---------- sections ---------- */
@@ -235,6 +247,14 @@ a:hover {
   color: var(--color-text-muted);
 }
 
+/* ---------- two columns (Columns theme) ----------
+   Phones: one column, main then side (markup order). Sheet and print: main
+   column on the left, side column on the right, so reading order matches. */
+
+.cv--columns .cv-side {
+  margin-top: calc(var(--space-section) * var(--cv-base));
+}
+
 /* ---------- download toolbar (screen only) ---------- */
 
 .cv-toolbar {
@@ -267,9 +287,11 @@ a:hover {
    "screen" matters: a printed page is narrower than 900px too. */
 
 @media screen and (max-width: 899.98px) {
+  /* Each phrase wraps as a unit ("AI-first" no longer splits at its hyphen),
+     but a phrase longer than the line can still wrap inside itself. */
   .cv-headline-part {
-    display: inline;
-    white-space: nowrap; /* keep each phrase together; "AI-first" broke at its hyphen */
+    display: inline-block;
+    max-width: 100%;
   }
   .cv-contact .cv-sep {
     display: none;
@@ -306,6 +328,33 @@ a:hover {
     box-shadow:
       0 1px 2px rgb(29 34 41 / 0.08),
       0 12px 40px rgb(29 34 41 / 0.1);
+  }
+}
+
+@media screen and (min-width: 900px), print {
+  .cv--columns .cv-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--layout-side-width, 232px);
+    column-gap: var(--layout-gap, 28px);
+    align-items: start;
+  }
+  .cv--columns .cv-side {
+    margin-top: 0;
+    padding: calc(0.9 * var(--cv-base)) calc(1 * var(--cv-base));
+    background: var(--color-surface-side, transparent);
+    border-radius: var(--layout-side-radius, 0px);
+  }
+  .cv--columns .cv-side .cv-section + .cv-section {
+    margin-top: calc(var(--space-section) * var(--cv-base) * 0.8);
+  }
+  .cv--columns .cv-side .cv-row {
+    display: block;
+  }
+  .cv--columns .cv-side .cv-row .cv-dates {
+    display: block;
+  }
+  .cv--columns .cv-side .cv-skill-name {
+    display: block;
   }
 }
 
@@ -355,6 +404,8 @@ a:hover {
   .cv-skill,
   .cv-row,
   .cv-education,
+  .cv-company-desc,
+  .cv-position-summary,
   /* Short sections stay on one page: easier to read, and parsers that join
      pages (OpenResume) merge whatever starts a new page into the entry before. */
   .cv-section-education,

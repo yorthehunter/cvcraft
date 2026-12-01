@@ -1,6 +1,6 @@
 # CVCraft — Pilot Brief
 
-Started 2026-11-24. Status: **Live 2026-11-24 at https://yorthehunter.github.io/cvcraft/ (M0, M1, M3, M4 done; Workday round 3 and the M2 editor next)**. See [decision-log.md](decision-log.md) for why each choice was made and [../CHANGELOG.md](../CHANGELOG.md) for what has shipped.
+Started 2026-11-24. Status: **Pilot live 2026-11-24 (M0, M1, M3, M4 done). Since 2026-11-25 the project follows the [product spec](product-spec.md); phase 1 (designed vs ATS split) is next.** See [decision-log.md](decision-log.md) for why each choice was made and [../CHANGELOG.md](../CHANGELOG.md) for what has shipped.
 
 ## Problem
 
@@ -139,7 +139,7 @@ The two-week target means the structured editor comes after the first real appli
 | M1 | Template and renderer | Template proposed and refined; both variants render as web pages with working print and mobile layouts and download buttons | 2026-12-02 · **Done 2026-11-24** (revised: no page limit, more whitespace) |
 | M3 | Outputs | Public and send builds of PDF and .docx; parse tests pass | 2026-12-05 · **Built, auto-checked and OpenResume-tested 2026-11-24 ([results](parse-tests.md)); real ATS upload pending** |
 | M4 | Publish and use | Variants live at `/cvcraft/`; one used in a real application | 2026-12-08 · **Live 2026-11-24**; real application pending |
-| M2 | Editor | Structured editing, variant picking/reordering/rewording, print + mobile preview, page count and page-break markers | After 2026-12-08 |
+| M2 | Editor | Structured editing, variant picking/reordering/rewording, print + mobile preview, page count and page-break markers. Detailed scope: [m2-editor-scope.md](m2-editor-scope.md) | After 2026-12-08 · **Scoped 2026-11-24** |
 
 Milestone numbers keep their original meaning; only the order changed.
 

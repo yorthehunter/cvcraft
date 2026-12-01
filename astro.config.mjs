@@ -1,24 +1,37 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import { resolve } from "node:path";
+import react from "@astrojs/react";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { dataDir } from "./src/lib/paths.mjs";
+import { cvcraftDev } from "./core/dev-api.mjs";
 
-// Reload the browser when resume data changes. The data lives outside src/
-// (in the private repo), so Vite wouldn't otherwise notice edits to it.
-const watchData = {
-  name: "cvcraft-watch-data",
-  configureServer(server) {
-    server.watcher.add(dataDir);
-    server.watcher.on("change", (file) => {
-      if (resolve(file).startsWith(dataDir)) server.ws.send({ type: "full-reload" });
-    });
-  },
-};
+const root = dirname(fileURLToPath(import.meta.url));
+
+// The editor, the send preview and React exist only in `astro dev`. Added here
+// rather than in src/pages so a build never sees them: no pages, no editor
+// code and no React runtime in dist/.
+function devOnly() {
+  return {
+    name: "cvcraft-dev-only",
+    hooks: {
+      "astro:config:setup": ({ command, injectRoute, updateConfig }) => {
+        if (command !== "dev") return;
+        updateConfig({ integrations: [react()] });
+        injectRoute({ pattern: "/editor", entrypoint: "./src/dev-pages/editor.astro" });
+        injectRoute({ pattern: "/preview/[audience]/[profile]/[variant]", entrypoint: "./src/dev-pages/preview.astro" });
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site: "https://yorthehunter.github.io",
   base: "/cvcraft",
   trailingSlash: "always",
   build: { format: "directory" },
-  vite: { plugins: [watchData] },
+  // Published pages ship no JS: React and the editor load only in `astro dev`.
+  integrations: [devOnly()],
+  // Dev only: data reload and the editor's API (core/dev-api.mjs).
+  vite: { plugins: [cvcraftDev({ root, dataDir })] },
 });

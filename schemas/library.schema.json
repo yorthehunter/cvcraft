@@ -5,36 +5,89 @@
   "description": "The master library: every piece of resume content, written once. Variants pick from it. Field names follow JSON Resume (jsonresume.org/schema) where they fit (D-009).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "basics", "work"],
+  "required": [
+    "version",
+    "basics",
+    "work"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "version": { "const": 1 },
-    "basics": { "$ref": "#/$defs/basics" },
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "basics": {
+      "$ref": "#/$defs/basics"
+    },
     "summaries": {
       "description": "Paragraph blocks such as a summary or mission statement. A variant picks one and gives it a heading.",
       "type": "array",
-      "items": { "$ref": "#/$defs/summary" }
+      "items": {
+        "$ref": "#/$defs/summary"
+      }
     },
     "work": {
       "description": "Employers, most recent first. Each has one or more positions.",
       "type": "array",
-      "items": { "$ref": "#/$defs/work" }
+      "items": {
+        "$ref": "#/$defs/work"
+      }
     },
-    "education": { "type": "array", "items": { "$ref": "#/$defs/education" } },
+    "education": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/education"
+      }
+    },
     "skills": {
       "description": "Named skill groups, rendered as 'Name: keyword, keyword'.",
       "type": "array",
-      "items": { "$ref": "#/$defs/skill" }
+      "items": {
+        "$ref": "#/$defs/skill"
+      }
     },
     "tools": {
       "description": "Groups of tools. Groups render separated by bullets; tools within a group by commas.",
       "type": "array",
-      "items": { "$ref": "#/$defs/toolGroup" }
+      "items": {
+        "$ref": "#/$defs/toolGroup"
+      }
     },
     "development": {
       "description": "Courses and professional development.",
       "type": "array",
-      "items": { "$ref": "#/$defs/course" }
+      "items": {
+        "$ref": "#/$defs/course"
+      }
+    },
+    "certifications": {
+      "description": "Certifications and licenses.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/certification"
+      }
+    },
+    "awards": {
+      "description": "Awards and honors.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/award"
+      }
+    },
+    "projects": {
+      "description": "Projects outside a job, or selected work.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    },
+    "customSections": {
+      "description": "Sections with your own heading. Each holds simple entries; a variant shows one with a custom section.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/customSection"
+      }
     }
   },
   "$defs": {
@@ -48,22 +101,44 @@
       "type": "string",
       "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$"
     },
-    "text": { "type": "string", "minLength": 1 },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
     "basics": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "label", "email"],
+      "required": [
+        "name",
+        "label",
+        "email"
+      ],
       "properties": {
-        "name": { "$ref": "#/$defs/text" },
-        "label": { "description": "Default headline under the name. Variants may override it.", "$ref": "#/$defs/text" },
-        "email": { "type": "string", "format": "email" },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "label": {
+          "description": "Default headline under the name. Variants may override it.",
+          "$ref": "#/$defs/text"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
         "location": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["city", "region"],
+          "required": [
+            "city",
+            "region"
+          ],
           "properties": {
-            "city": { "$ref": "#/$defs/text" },
-            "region": { "$ref": "#/$defs/text" }
+            "city": {
+              "$ref": "#/$defs/text"
+            },
+            "region": {
+              "$ref": "#/$defs/text"
+            }
           }
         },
         "profiles": {
@@ -71,12 +146,27 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "network", "url"],
+            "required": [
+              "id",
+              "network",
+              "url"
+            ],
             "properties": {
-              "id": { "$ref": "#/$defs/id" },
-              "network": { "description": "e.g. LinkedIn, Portfolio", "$ref": "#/$defs/text" },
-              "label": { "description": "Link text; defaults to the network name.", "$ref": "#/$defs/text" },
-              "url": { "type": "string", "format": "uri" }
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "network": {
+                "description": "e.g. LinkedIn, Portfolio",
+                "$ref": "#/$defs/text"
+              },
+              "label": {
+                "description": "Link text; defaults to the network name.",
+                "$ref": "#/$defs/text"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
             }
           }
         }
@@ -85,95 +175,377 @@
     "summary": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "paragraphs"],
+      "required": [
+        "id",
+        "paragraphs"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "paragraphs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "paragraphs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
       }
     },
     "highlight": {
       "description": "One bullet.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "text"],
+      "required": [
+        "id",
+        "text"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "text": { "$ref": "#/$defs/text" },
-        "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
       }
     },
     "position": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "position", "startDate"],
+      "required": [
+        "id",
+        "position",
+        "startDate"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "position": { "description": "Job title.", "$ref": "#/$defs/text" },
-        "startDate": { "$ref": "#/$defs/date" },
-        "endDate": { "description": "Omit for a current role.", "$ref": "#/$defs/date" },
-        "summary": { "description": "Optional sentence under the title, before the bullets.", "$ref": "#/$defs/text" },
-        "highlights": { "type": "array", "items": { "$ref": "#/$defs/highlight" } }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "position": {
+          "description": "Job title.",
+          "$ref": "#/$defs/text"
+        },
+        "startDate": {
+          "$ref": "#/$defs/date"
+        },
+        "endDate": {
+          "description": "Omit for a current role.",
+          "$ref": "#/$defs/date"
+        },
+        "summary": {
+          "description": "Optional sentence under the title, before the bullets.",
+          "$ref": "#/$defs/text"
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/highlight"
+          }
+        }
       }
     },
     "work": {
       "description": "An employer. Differs from JSON Resume, which repeats the company for each position; nesting keeps multi-role tenures (e.g. 8 years, 4 titles) together (D-027).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "startDate", "positions"],
+      "required": [
+        "id",
+        "name",
+        "startDate",
+        "positions"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "name": { "description": "Company name as displayed.", "$ref": "#/$defs/text" },
-        "description": { "description": "One line about the company.", "$ref": "#/$defs/text" },
-        "url": { "type": "string", "format": "uri" },
-        "startDate": { "$ref": "#/$defs/date" },
-        "endDate": { "description": "Omit if current.", "$ref": "#/$defs/date" },
-        "positions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/position" } }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "description": "Company name as displayed.",
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "description": "One line about the company.",
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "startDate": {
+          "$ref": "#/$defs/date"
+        },
+        "endDate": {
+          "description": "Omit if current.",
+          "$ref": "#/$defs/date"
+        },
+        "positions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/position"
+          }
+        }
       }
     },
     "education": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "institution", "studyType", "area"],
+      "required": [
+        "id",
+        "institution",
+        "studyType",
+        "area"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "institution": { "$ref": "#/$defs/text" },
-        "studyType": { "description": "e.g. MS, BA", "$ref": "#/$defs/text" },
-        "area": { "description": "Field of study.", "$ref": "#/$defs/text" },
-        "startDate": { "$ref": "#/$defs/date" },
-        "endDate": { "$ref": "#/$defs/date" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "institution": {
+          "$ref": "#/$defs/text"
+        },
+        "studyType": {
+          "description": "e.g. MS, BA",
+          "$ref": "#/$defs/text"
+        },
+        "area": {
+          "description": "Field of study.",
+          "$ref": "#/$defs/text"
+        },
+        "startDate": {
+          "$ref": "#/$defs/date"
+        },
+        "endDate": {
+          "$ref": "#/$defs/date"
+        }
       }
     },
     "skill": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "keywords"],
+      "required": [
+        "id",
+        "name",
+        "keywords"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "name": { "$ref": "#/$defs/text" },
-        "keywords": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "keywords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
       }
     },
     "toolGroup": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "keywords"],
+      "required": [
+        "id",
+        "keywords"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "name": { "description": "Optional group label, not shown in the pilot template.", "$ref": "#/$defs/text" },
-        "keywords": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "description": "Optional group label, not shown in the pilot template.",
+          "$ref": "#/$defs/text"
+        },
+        "keywords": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
       }
     },
     "course": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name", "issuer"],
+      "required": [
+        "id",
+        "name",
+        "issuer"
+      ],
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "name": { "$ref": "#/$defs/text" },
-        "issuer": { "description": "Who offers it, e.g. Maven.", "$ref": "#/$defs/text" },
-        "instructor": { "$ref": "#/$defs/text" },
-        "date": { "$ref": "#/$defs/date" },
-        "url": { "type": "string", "format": "uri" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "issuer": {
+          "description": "Who offers it, e.g. Maven.",
+          "$ref": "#/$defs/text"
+        },
+        "instructor": {
+          "$ref": "#/$defs/text"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "certification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "issuer"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "issuer": {
+          "$ref": "#/$defs/text"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "credentialId": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "award": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "issuer": {
+          "$ref": "#/$defs/text"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "startDate": {
+          "$ref": "#/$defs/date"
+        },
+        "endDate": {
+          "$ref": "#/$defs/date"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/highlight"
+          }
+        }
+      }
+    },
+    "customEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "subtitle": {
+          "$ref": "#/$defs/text"
+        },
+        "startDate": {
+          "$ref": "#/$defs/date"
+        },
+        "endDate": {
+          "$ref": "#/$defs/date"
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/highlight"
+          }
+        }
+      }
+    },
+    "customSection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "entries"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/customEntry"
+          }
+        }
       }
     }
   }

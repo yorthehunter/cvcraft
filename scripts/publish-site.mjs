@@ -9,13 +9,14 @@
 //
 // Only dist/ is published: never send/, the private data, or the source.
 //
-// Usage: pnpm run publish-site
+// Usage: pnpm run publish-site   (uses $CVCRAFT_DATA or ../cvcraft-data; never the sample)
 
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readdirSync, rmSync, writeFileSync, statSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
+import { resolveDataDir, sampleDataDir } from "../src/lib/paths.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -39,8 +40,16 @@ if (!origin) {
 const source = out("git", ["rev-parse", "--short", "HEAD"]) || "uncommitted";
 const dirty = out("git", ["status", "--porcelain"]) !== "";
 
+// The sample is the fallback for a fresh clone (D-074); it must never replace the
+// live resumes.
+const dataDir = resolveDataDir();
+if (dataDir === sampleDataDir) {
+  console.error("Refusing to publish the fictional sample. Check out your data (default ../cvcraft-data) or set CVCRAFT_DATA.");
+  process.exit(1);
+}
+
 console.log("▸ Export and check");
-run("node", [join(root, "scripts", "export.mjs")]);
+run("node", [join(root, "scripts", "export.mjs"), "--data", dataDir]);
 
 console.log("\n▸ Publish dist/ to gh-pages");
 const tmp = mkdtempSync(join(tmpdir(), "cvcraft-pages-"));

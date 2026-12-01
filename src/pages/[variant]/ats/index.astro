@@ -1,0 +1,12 @@
+---
+// ATS page: printed to the ATS PDF; not indexed (D-069).
+import ResumePage from "../../../components/ResumePage.astro";
+import { publishedVariants, type Variant } from "../../../lib/resume";
+
+export function getStaticPaths() {
+  return publishedVariants(import.meta.env.DEV).map((variant) => ({ params: { variant: variant.id }, props: { variant } }));
+}
+const { variant } = Astro.props as { variant: Variant };
+---
+
+<ResumePage variant={variant} profile="ats" />

@@ -1,0 +1,29 @@
+# Checks the fictional sample on every push and pull request (D-074).
+# Never uses real resume data: there is none in this repo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # version from packageManager in package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Validate the sample
+        run: pnpm validate:sample
+      - name: Export the sample and check every output
+        run: pnpm export:sample
+        env:
+          CHROME_PATH: /usr/bin/google-chrome

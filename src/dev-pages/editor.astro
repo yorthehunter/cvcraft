@@ -1,0 +1,27 @@
+---
+// The editor (M2b). Dev only: astro.config.mjs adds this route only when the
+// dev server runs, so a build never sees it and ships no editor code.
+import "../../templates/single-column/fonts/fonts.css";
+import "../editor/editor.css";
+import { join } from "node:path";
+import { projectRoot } from "../lib/paths.mjs";
+import { tokensToCss } from "../lib/tokens";
+import Editor from "../editor/Editor";
+
+const tokenCss = tokensToCss(join(projectRoot, "templates", "single-column", "tokens.json"));
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>CVCraft editor</title>
+    <style set:html={tokenCss}></style>
+  </head>
+  <body>
+    <Editor client:only="react" base={base} />
+  </body>
+</html>

@@ -7,7 +7,8 @@ import "@fontsource/archivo-black/400.css";
 import "@fontsource/space-mono/400.css";
 import { join } from "node:path";
 import { projectRoot } from "../lib/paths.mjs";
-import { tokensToCss, tokenLiteral } from "../lib/tokens";
+import { tokensToCss, tokenLiteral, styleCss } from "../lib/tokens";
+import { THEMES } from "../../core/themes.mjs";
 import type { Resume } from "../lib/resume";
 
 interface Props {
@@ -15,12 +16,15 @@ interface Props {
   template: string;
 }
 const { resume, template } = Astro.props;
-const tokenFile = join(projectRoot, "templates", template, "tokens.json");
+// The theme's token file (D-070), then the variant's style choices on top.
+const tokenFile = join(projectRoot, "templates", template, (THEMES as any)[resume.theme].tokens);
 const tokenCss = tokensToCss(tokenFile);
+const overrides = await styleCss(tokenFile, resume.style);
 // @page can't read CSS variables, so its margins are written out literally.
 const pageCss = `@page { size: letter; margin: ${tokenLiteral(tokenFile, "page.margin-block")} ${tokenLiteral(tokenFile, "page.margin-inline")}; }`;
-const noindex = resume.variant.sharing !== "listed" || resume.build === "send";
-const title = `${resume.name} — Resume`;
+// Only the designed page of a listed variant is for search engines.
+const noindex = resume.variant.sharing !== "listed" || resume.audience === "send" || resume.profile !== "designed";
+const title = `${resume.name} — Resume${resume.profile === "ats" ? " (ATS)" : ""}`;
 ---
 
 <!doctype html>
@@ -33,10 +37,31 @@ const title = `${resume.name} — Resume`;
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="color-scheme" content="light" />
     <style set:html={tokenCss}></style>
+    {overrides && <style set:html={overrides}></style>}
     <style set:html={pageCss}></style>
     <script type="application/ld+json" set:html={JSON.stringify(resume.jsonLd)}></script>
   </head>
   <body>
     <slot />
+    {import.meta.env.DEV && (
+      <script is:inline>
+        // Dev only (editor preview): highlight the section the editor selects;
+        // it scrolls only when asked (a click, not a hover); a message without a
+        // section clears it and scrolls back to the top.
+        // Not emitted in builds, so published pages still ship no JavaScript.
+        addEventListener("message", (e) => {
+          if (e.origin !== location.origin || e.data?.type !== "cvcraft:highlight") return;
+          document.querySelectorAll(".cv-section.is-highlighted").forEach((el) => el.classList.remove("is-highlighted"));
+          if (!e.data.section) return e.data.scroll === false ? undefined : scrollTo({ top: 0, behavior: "smooth" });
+          const el = document.querySelector(`.cv-section[data-section="${e.data.section}"][data-section-index="${e.data.index}"]`);
+          if (!el) return;
+          el.classList.add("is-highlighted");
+          if (e.data.scroll) el.scrollIntoView({ block: "center", behavior: "smooth" });
+        });
+        const style = document.createElement("style");
+        style.textContent = ".cv-section.is-highlighted { outline: 2px solid var(--color-text-accent); outline-offset: 6px; border-radius: 4px; transition: outline-color .2s; }";
+        document.head.append(style);
+      </script>
+    )}
   </body>
 </html>

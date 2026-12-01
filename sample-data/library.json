@@ -32,9 +32,21 @@
           "startDate": "2022-03",
           "summary": "Lead design for shipment tracking across web and mobile.",
           "highlights": [
-            { "id": "hl.acme.system", "text": "Launched a shared component library used by 4 product teams, cutting UI review time by a third.", "tags": ["systems"] },
-            { "id": "hl.acme.tracking", "text": "Redesigned shipment tracking, reducing support tickets about delivery status by 20%.", "tags": ["product"] },
-            { "id": "hl.acme.mentoring", "text": "Mentored two junior designers through weekly critique and paired work.", "tags": ["leadership"] }
+            {
+              "id": "hl.acme.system",
+              "text": "Launched a shared component library used by 4 product teams, cutting UI review time by a third.",
+              "tags": ["systems"]
+            },
+            {
+              "id": "hl.acme.tracking",
+              "text": "Redesigned shipment tracking, reducing support tickets about delivery status by 20%.",
+              "tags": ["product"]
+            },
+            {
+              "id": "hl.acme.mentoring",
+              "text": "Mentored two junior designers through weekly critique and paired work.",
+              "tags": ["leadership"]
+            }
           ]
         }
       ]
@@ -61,9 +73,7 @@
           "position": "UX Designer",
           "startDate": "2017",
           "endDate": "2019",
-          "highlights": [
-            { "id": "hl.eh.research", "text": "Ran monthly usability sessions with front-desk staff." }
-          ]
+          "highlights": [{ "id": "hl.eh.research", "text": "Ran monthly usability sessions with front-desk staff." }]
         }
       ]
     }
@@ -72,8 +82,16 @@
     { "id": "edu.bfa", "studyType": "BFA", "area": "Interaction Design", "institution": "Example State University" }
   ],
   "skills": [
-    { "id": "skill.systems", "name": "Design Systems", "keywords": ["component libraries", "design tokens", "documentation"] },
-    { "id": "skill.product", "name": "Product Design", "keywords": ["user research", "interaction design", "prototyping"] }
+    {
+      "id": "skill.systems",
+      "name": "Design Systems",
+      "keywords": ["component libraries", "design tokens", "documentation"]
+    },
+    {
+      "id": "skill.product",
+      "name": "Product Design",
+      "keywords": ["user research", "interaction design", "prototyping"]
+    }
   ],
   "tools": [
     { "id": "tools.design", "keywords": ["Figma", "Storybook"] },

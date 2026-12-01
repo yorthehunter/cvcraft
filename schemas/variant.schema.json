@@ -70,6 +70,48 @@
       "items": {
         "type": "string"
       }
+    },
+    "theme": {
+      "description": "Designed look (D-070). The ATS export ignores it.",
+      "enum": [
+        "portfolio",
+        "columns"
+      ]
+    },
+    "style": {
+      "description": "Adjustments within the theme's system (D-070). Each is optional; omitted means the theme's default.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fontPair": {
+          "description": "A curated heading + body pair.",
+          "enum": [
+            "archivo",
+            "archivo-plain"
+          ]
+        },
+        "size": {
+          "description": "Type scale preset.",
+          "enum": [
+            "compact",
+            "regular",
+            "airy"
+          ]
+        },
+        "density": {
+          "description": "Spacing preset.",
+          "enum": [
+            "tight",
+            "regular",
+            "loose"
+          ]
+        },
+        "accent": {
+          "description": "A palette name or a hex color; checked for contrast against the page.",
+          "type": "string",
+          "pattern": "^(raspberry|teal|indigo|ink|#[0-9a-fA-F]{6})$"
+        }
+      }
     }
   },
   "$defs": {
@@ -180,15 +222,19 @@
         "type": {
           "enum": [
             "summary",
+            "experience",
+            "projects",
+            "education",
             "skills",
-            "work",
-            "development",
             "tools",
-            "education"
+            "certifications",
+            "development",
+            "awards",
+            "custom"
           ]
         },
         "heading": {
-          "description": "Section heading as shown. Prefer standard names (Experience, Education, Skills) so parsers recognize them.",
+          "description": "Display label, shown in designed outputs. ATS outputs always print the type's fixed heading (D-068).",
           "type": "string",
           "minLength": 1
         },
@@ -224,7 +270,7 @@
           "if": {
             "properties": {
               "type": {
-                "const": "work"
+                "const": "experience"
               }
             }
           },
@@ -251,7 +297,10 @@
                   "skills",
                   "development",
                   "tools",
-                  "education"
+                  "education",
+                  "certifications",
+                  "awards",
+                  "projects"
                 ]
               }
             }
@@ -266,6 +315,29 @@
                 "items": {
                   "$ref": "#/$defs/pick"
                 }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "custom"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ref"
+            ],
+            "properties": {
+              "type": true,
+              "heading": true,
+              "note": true,
+              "ref": {
+                "$ref": "#/$defs/ref"
               }
             },
             "additionalProperties": false

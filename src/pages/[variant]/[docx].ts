@@ -6,7 +6,8 @@ import { renderDocx } from "../../../templates/single-column/docx";
 export const getStaticPaths = (() => {
   const lib = loadLibrary();
   return publishedVariants(import.meta.env.DEV).map((variant) => {
-    const resume = resolveVariant(lib, variant);
+    // The .docx is the ATS version (D-069): Word files are for upload forms.
+    const resume = resolveVariant(lib, variant, { profile: "ats" });
     return { params: { variant: variant.id, docx: resume.files.docx }, props: { resume } };
   });
 }) satisfies GetStaticPaths;

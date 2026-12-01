@@ -69,3 +69,31 @@ export function tokensToCss(file: string): string {
   const lines = [...all].map(([path, t]) => `  --${path.replaceAll(".", "-")}: ${toCss(t, all)};`);
   return `:root {\n${lines.join("\n")}\n}`;
 }
+
+/**
+ * CSS overrides for a variant's style choices (D-070), applied after the theme's
+ * tokens. Only curated options: font pair, size preset, density preset, accent.
+ */
+export async function styleCss(file: string, style: { fontPair?: string; size?: string; density?: string; accent?: string }): Promise<string> {
+  const { FONT_PAIRS, SIZES, DENSITIES, accentHex } = await import("../../core/themes.mjs");
+  const all = flatten(JSON.parse(readFileSync(file, "utf8")));
+  const vars: string[] = [];
+  const pair = style.fontPair ? (FONT_PAIRS as any)[style.fontPair] : undefined;
+  if (pair) {
+    vars.push(`--font-family-display: ${pair.display.map((f: string) => (/[\s\d]/.test(f) ? `"${f}"` : f)).join(", ")};`);
+    vars.push(`--cv-name-weight: ${pair.nameWeight};`);
+  }
+  const size = style.size ? (SIZES as any)[style.size] : undefined;
+  if (size) vars.push(`--font-base-print: ${size.print}px;`, `--font-base-flow: ${size.flow}px;`);
+  const density = style.density ? (DENSITIES as any)[style.density] : undefined;
+  if (density && density.factor !== 1) {
+    for (const [path, t] of all) {
+      if (path.startsWith("space.") && path !== "space.bullet-indent" && typeof t.$value === "number") {
+        vars.push(`--${path.replaceAll(".", "-")}: ${+(t.$value * density.factor).toFixed(3)};`);
+      }
+    }
+  }
+  const accent = accentHex(style.accent);
+  if (accent) vars.push(`--color-text-accent: ${accent};`);
+  return vars.length ? `:root {\n  ${vars.join("\n  ")}\n}` : "";
+}
