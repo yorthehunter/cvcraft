@@ -511,7 +511,7 @@ Every meaningful choice, with its reasoning, so the project can be explained lat
 - **Date**: 2026-12-01 · **Source**: Stated (Brian approved step 1 of the open-source plan) + Defaulted (mechanics) · **Status**: Accepted (licence and scope), Proposed (mechanics)
 - **Refines**: D-018 (public code, private data).
 - **Decision**:
-  - **Licence**: MIT. The bundled Archivo fonts keep the SIL Open Font License; npm fonts keep their own.
+  - **Licence**: MIT, as the plain standard text in `LICENSE` so GitHub recognizes it. The bundled Archivo fonts keep the SIL Open Font License and npm fonts their own, stated in the README.
   - **Docs for others**: the README now leads with a quick start and how to use your own resume folder; `CONTRIBUTING.md` covers setup, the checks to run, and the project's rules (no real resume data in the repo, no JavaScript in published pages, changelog and decision log for every change).
   - **Sample by default**: data comes from `--data`, then `$CVCRAFT_DATA`, then `../cvcraft-data`, then `sample-data/` (one resolver, `resolveDataDir` in `src/lib/paths.mjs`, used by `pnpm dev`, validate, export and check). The sample fallback prints a notice. An explicit folder that doesn't exist is still an error, never replaced by the sample.
   - **Publish guard**: `publish-site` refuses to publish when the data would be the sample, so a missing data folder can't replace the live resumes.

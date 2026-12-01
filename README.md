@@ -90,4 +90,4 @@ Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
-[MIT](LICENSE). The bundled Archivo fonts are under the SIL Open Font License.
+[MIT](LICENSE). The bundled Archivo fonts in `templates/single-column/fonts/` are under the SIL Open Font License 1.1 ([OFL.txt](templates/single-column/fonts/OFL.txt)); fonts installed from npm (`@fontsource/*`) keep their own licences.

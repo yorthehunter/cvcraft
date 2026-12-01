@@ -12,6 +12,7 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 - GitHub Actions (`.github/workflows/ci.yml`) validates and exports the sample on pushes to `main` and on pull requests. The export finds Chrome in the usual Linux locations too.
 - Tested: with Brian's data present, validate still reads `../cvcraft-data`; in a copy of the repo without it, validate, the dev server (root, a version page and the editor all 200) and the full export used the sample, and every output check passed; publish-site refused the sample both by fallback and with `CVCRAFT_DATA=sample-data`; a missing explicit folder failed. The CI workflow hasn't run yet (nothing pushed).
 - Decision log: added D-074 (open source) and D-075 (proposed: a browser app on the root page, after the 2026-12-08 application).
+- Follow-up after pushing: GitHub read the licence as "Other" because LICENSE also carried a note about the font licences. LICENSE is now the plain MIT text; the font note moved to the README's Licence section.
 
 ### 2026-12-01 — Editor: no leftover focus after dragging a card
 - Brian saw a card look active after a drag, as if he were hovering over the section that had changed places. Pressing the drag handle focused it, and cards were tracked by position, so after the drop that focused handle stayed in its slot, which now held the displaced section.
