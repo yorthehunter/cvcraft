@@ -4,6 +4,12 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### 2026-12-01 — Published phase 1
+- Ran `pnpm run publish-site` from commit 8bf01b6 with the data in `../cvcraft-data` as it stands, including its uncommitted edits. Every check passed: ATS PDFs, designed PDFs and .docx 80/80 (Design Leadership) and 81/81 (Design Systems) blocks in order, the two-column Design Systems PDF in order per column, the phone absent from all 14 public files, send files 80–82/82.
+- Live: Design Systems uses Two columns with "Areas of Expertise" and "Mission"; Design Leadership uses One column. Each version now also has `ats/` and `print/` pages and offers PDF, ATS PDF and Word.
+- Verified after GitHub Pages deployed: the root, both versions, their `ats/` and `print/` pages, and the ATS PDF and Word downloads all return 200.
+- README status updated.
+
 ### 2026-12-01 — Open source: licence, contributor setup, sample by default
 - Added an MIT licence (`LICENSE`; the bundled Archivo fonts stay under the SIL Open Font License) and `CONTRIBUTING.md`.
 - Rewrote the README for people other than Brian: quick start, using your own resume folder, commands, outputs, docs.

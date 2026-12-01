@@ -2,7 +2,7 @@
 
 Write your resume once; get a designed version for people (web, mobile, print, PDF) and an ATS version for machines (PDF, .docx) from the same content, with role-specific variants that pick from one shared library.
 
-Status: live at https://yorthehunter.github.io/cvcraft/ (pilot look). Phase 1 of the product spec (designed vs ATS split, two-column layout) is built locally and not yet published. CVCraft runs on your own machine today; a version that runs in the browser is planned.
+Status: live at https://yorthehunter.github.io/cvcraft/ with phase 1 of the product spec (designed vs ATS split, one- and two-column layouts), published 2026-12-01. CVCraft runs on your own machine today; a version that runs in the browser is planned.
 
 Examples: [Design Leadership](https://yorthehunter.github.io/cvcraft/design-leadership/), [Design Systems](https://yorthehunter.github.io/cvcraft/design-systems/).
 
